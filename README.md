@@ -15,7 +15,7 @@ The script copies `MythicEssentials.toc` and the files it lists into `Interface\
 | Option | Effect |
 | --- | --- |
 | `-Clean` | Also deletes the saved data (window position and settings) on all accounts. You are asked to confirm, and WoW must be closed. |
-| `-WowPath <folder>` | The WoW folder, the one containing `_retail_`, if it is not in the standard location. |
+| `-WowPath <folder>` | The WoW folder, the one containing `_retail_`, if the one recorded in the registry by the Battle.net installer is not the right one. |
 | `-WhatIf` | Shows what would be done, without changing anything. |
 
 ## Usage
