@@ -26,7 +26,7 @@ py -V:3.12 tests/run.py
 .\install.ps1                        # then /reload in game
 ```
 
-CI (`.github/workflows/ci.yml`, every push to `main`) runs the tests; it deploys nothing. Pushing a tag
+CI (`.github/workflows/ci.yml`, on version tags `v*` only) runs the tests; it deploys nothing. Pushing a tag
 releases on CurseForge (webhook): the user pushes, not Claude.
 
 ## Decisions
