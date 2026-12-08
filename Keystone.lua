@@ -5,7 +5,7 @@ local _, ns = ...
 
 ns.CHEST_FRACTIONS = { 0.6, 0.8, 1 } -- +3, +2, +1: shares of the time limit
 
-local killTimes = {}     -- [boss name] = elapsed seconds when it was first seen dead
+local killTimes = {} -- [boss name] = elapsed seconds when it was first seen dead
 local currentMapID = nil
 local completedState = nil
 

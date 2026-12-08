@@ -3,8 +3,15 @@
 local Mock = dofile("tests/wow_mock.lua")
 
 local FILES = {
-    "Locales/frFR.lua", "Locales.lua", "Core.lua", "Meter.lua", "Keystone.lua", "Consumables.lua",
-    "UI/Window.lua", "UI/MinimapButton.lua", "UI/Options.lua",
+    "Locales/frFR.lua",
+    "Locales.lua",
+    "Core.lua",
+    "Meter.lua",
+    "Keystone.lua",
+    "Consumables.lua",
+    "UI/Window.lua",
+    "UI/MinimapButton.lua",
+    "UI/Options.lua",
 }
 
 local tests, failures = {}, 0
@@ -40,13 +47,24 @@ end
 
 local function key(w, fields)
     w.key = {
-        mapID = 500, name = "Test Hold", timeLimit = 1800, level = 10, elapsed = 600,
-        deaths = 0, timeLost = 0,
+        mapID = 500,
+        name = "Test Hold",
+        timeLimit = 1800,
+        level = 10,
+        elapsed = 600,
+        deaths = 0,
+        timeLost = 0,
         criteria = {
             { description = "Boss One", completed = false },
             { description = "Boss Two", completed = false },
-            { description = "Enemy Forces", isWeightedProgress = true, quantity = 50,
-              quantityString = "170%", totalQuantity = 340, completed = false },
+            {
+                description = "Enemy Forces",
+                isWeightedProgress = true,
+                quantity = 50,
+                quantityString = "170%",
+                totalQuantity = 340,
+                completed = false,
+            },
         },
     }
     for k, v in pairs(fields or {}) do
@@ -83,15 +101,17 @@ end)
 
 test("meter rows: players only, best first, at most five, the run's damage", function()
     local ns, w = setup()
-    w.meter = { combatSources = {
-        source("MAGE", 900, { isLocalPlayer = true }),
-        source(nil, 800),
-        source("ROGUE", 700),
-        source("PRIEST", 600),
-        source("WARRIOR", 500),
-        source("HUNTER", 400),
-        source("DRUID", 300),
-    } }
+    w.meter = {
+        combatSources = {
+            source("MAGE", 900, { isLocalPlayer = true }),
+            source(nil, 800),
+            source("ROGUE", 700),
+            source("PRIEST", 600),
+            source("WARRIOR", 500),
+            source("HUNTER", 400),
+            source("DRUID", 300),
+        },
+    }
     local rows = ns.GetMeterRows()
     eq(#rows, 5)
     eq(rows[1].class, "MAGE")
@@ -108,10 +128,16 @@ end)
 
 test("meter rows survive secret values", function()
     local ns, w = setup()
-    w.meter = { combatSources = {
-        { classFilename = "MAGE", name = Mock.Secret("Jaina"), totalAmount = Mock.Secret(900),
-          amountPerSecond = Mock.Secret(9) },
-    } }
+    w.meter = {
+        combatSources = {
+            {
+                classFilename = "MAGE",
+                name = Mock.Secret("Jaina"),
+                totalAmount = Mock.Secret(900),
+                amountPerSecond = Mock.Secret(9),
+            },
+        },
+    }
     local rows = ns.GetMeterRows()
     eq(#rows, 1)
     eq(issecretvalue(rows[1].amount), true)
@@ -309,11 +335,10 @@ end)
 
 test("bars in class colours, or all in the chosen colour", function()
     local ns = setup()
-    local r, g, b = ns.UI.RowColor("MAGE")
-    eq(r, 0.5)
+    eq((ns.UI.RowColor("MAGE")), 0.5)
     ns.db.classColors = false
     ns.db.barColor = { r = 0.1, g = 0.2, b = 0.3 }
-    r, g, b = ns.UI.RowColor("MAGE")
+    local r, g, b = ns.UI.RowColor("MAGE")
     eq(r, 0.1)
     eq(g, 0.2)
     eq(b, 0.3)

@@ -259,8 +259,12 @@ end
 -- Data for /mye demo: a key and a group, to place the window outside a dungeon.
 local function DemoData()
     local state = {
-        mapName = L["Demo dungeon"], level = 12, timeLimit = 1980, elapsed = 1104,
-        deaths = 3, timeLost = 15,
+        mapName = L["Demo dungeon"],
+        level = 12,
+        timeLimit = 1980,
+        elapsed = 1104,
+        deaths = 3,
+        timeLost = 15,
         forces = { current = 231, total = 340, percent = 67.9 },
         bosses = {
             { name = "First Boss", completed = true, time = 402 },
@@ -315,7 +319,9 @@ local function LayoutKey(state, y)
     parts.forcesBar:SetStatusBarColor(barColor.r, barColor.g, barColor.b)
     SetBar(parts.forcesBar, 0, 100, forces.percent)
     parts.forcesText:SetText(string.format("%.1f%%", forces.percent))
-    parts.deaths:SetText(state.deaths > 0 and string.format("%d |cffff5555(-%ds)|r", state.deaths, state.timeLost) or "")
+    parts.deaths:SetText(
+        state.deaths > 0 and string.format("%d |cffff5555(-%ds)|r", state.deaths, state.timeLost) or ""
+    )
 
     y = y + 2
     for index, boss in ipairs(state.bosses) do
@@ -516,9 +522,15 @@ local function RefreshSoon()
 end
 
 for _, event in ipairs({
-    "DAMAGE_METER_COMBAT_SESSION_UPDATED", "DAMAGE_METER_CURRENT_SESSION_UPDATED", "DAMAGE_METER_RESET",
-    "CHALLENGE_MODE_START", "CHALLENGE_MODE_COMPLETED", "CHALLENGE_MODE_RESET",
-    "SCENARIO_CRITERIA_UPDATE", "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE",
+    "DAMAGE_METER_COMBAT_SESSION_UPDATED",
+    "DAMAGE_METER_CURRENT_SESSION_UPDATED",
+    "DAMAGE_METER_RESET",
+    "CHALLENGE_MODE_START",
+    "CHALLENGE_MODE_COMPLETED",
+    "CHALLENGE_MODE_RESET",
+    "SCENARIO_CRITERIA_UPDATE",
+    "PLAYER_ENTERING_WORLD",
+    "GROUP_ROSTER_UPDATE",
 }) do
     ns.OnEvent(event, RefreshSoon)
 end

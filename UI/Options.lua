@@ -61,43 +61,86 @@ end
 -- the state it must have (on by default).
 local function DefineControls()
     local classColors = {
-        kind = "checkbox", name = L["Class colours"], default = true,
+        kind = "checkbox",
+        name = L["Class colours"],
+        default = true,
         tooltip = L["Each DPS bar in its player's class colour. Off: every bar in the bar colour."],
-        get = function() return ns.db.classColors end,
+        get = function()
+            return ns.db.classColors
+        end,
         set = function(value)
             ns.db.classColors = value
             UI.Refresh()
         end,
     }
     return {
-        { kind = "checkbox", name = L["Show the window"], default = true,
+        {
+            kind = "checkbox",
+            name = L["Show the window"],
+            default = true,
             tooltip = L["Shows or hides the window, like /mye and the minimap icon."],
-            get = UI.IsShown, set = UI.SetShown },
-        { kind = "checkbox", name = L["Lock the window"], default = false,
+            get = UI.IsShown,
+            set = UI.SetShown,
+        },
+        {
+            kind = "checkbox",
+            name = L["Lock the window"],
+            default = false,
             tooltip = L["Keeps the window from moving when dragged."],
-            get = function() return ns.db.locked end, set = UI.SetLocked },
-        { kind = "slider", name = L["Window scale"], default = 100,
+            get = function()
+                return ns.db.locked
+            end,
+            set = UI.SetLocked,
+        },
+        {
+            kind = "slider",
+            name = L["Window scale"],
+            default = 100,
             tooltip = L["The window's size, in percent."],
-            get = function() return ScalePercent(ns.db.scale) end,
-            set = function(value) UI.SetScale(value / 100) end },
-        { kind = "checkbox", name = L["Minimap icon"], default = true,
+            get = function()
+                return ScalePercent(ns.db.scale)
+            end,
+            set = function(value)
+                UI.SetScale(value / 100)
+            end,
+        },
+        {
+            kind = "checkbox",
+            name = L["Minimap icon"],
+            default = true,
             tooltip = L["Shows Mythic Essentials's icon on the edge of the minimap."],
-            get = UI.IsMinimapButtonShown, set = UI.SetMinimapButtonShown },
+            get = UI.IsMinimapButtonShown,
+            set = UI.SetMinimapButtonShown,
+        },
         classColors,
-        { kind = "color", name = L["Bar colour"], default = function() return CopyColor(ns.DEFAULTS.barColor) end,
+        {
+            kind = "color",
+            name = L["Bar colour"],
+            default = function()
+                return CopyColor(ns.DEFAULTS.barColor)
+            end,
             tooltip = L["The colour of the enemy forces bar, and of the DPS bars when class colours are off."],
-            get = function() return ns.db.barColor end,
+            get = function()
+                return ns.db.barColor
+            end,
             set = function(value)
                 ns.db.barColor = CopyColor(value)
                 UI.Refresh()
-            end },
-        { kind = "checkbox", name = L["Consumables outside heroic"], default = false,
+            end,
+        },
+        {
+            kind = "checkbox",
+            name = L["Consumables outside heroic"],
+            default = false,
             tooltip = L["Shows the players without flask or food everywhere. Off: only in heroic and harder (mythic, Mythic+, heroic and mythic raids)."],
-            get = function() return ns.db.consumablesEverywhere end,
+            get = function()
+                return ns.db.consumablesEverywhere
+            end,
             set = function(value)
                 ns.db.consumablesEverywhere = value
                 UI.Refresh()
-            end },
+            end,
+        },
     }
 end
 
@@ -186,8 +229,13 @@ local function CreateSlider(row, control)
     local slider = CreateFrame("Frame", nil, row, "MinimalSliderWithSteppersTemplate")
     slider:SetPoint("LEFT", row, "CENTER", CONTROL_OFFSET, 0)
     slider:SetWidth(SLIDER_WIDTH)
-    slider:Init(control.get(), SCALE_MIN, SCALE_MAX, (SCALE_MAX - SCALE_MIN) / SCALE_STEP,
-        { [MinimalSliderWithSteppersMixin.Label.Right] = FormatPercent })
+    slider:Init(
+        control.get(),
+        SCALE_MIN,
+        SCALE_MAX,
+        (SCALE_MAX - SCALE_MIN) / SCALE_STEP,
+        { [MinimalSliderWithSteppersMixin.Label.Right] = FormatPercent }
+    )
     slider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
         Change(control, ScalePercent(value / 100))
     end, row)
@@ -209,7 +257,9 @@ local function CreateColor(row, control)
     button:SetScript("OnClick", function()
         local current = CopyColor(control.get())
         ColorPickerFrame:SetupColorPickerAndShow({
-            r = current.r, g = current.g, b = current.b,
+            r = current.r,
+            g = current.g,
+            b = current.b,
             swatchFunc = function()
                 local r, g, b = ColorPickerFrame:GetColorRGB()
                 Change(control, { r = r, g = g, b = b })

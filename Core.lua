@@ -1,9 +1,6 @@
 local addonName, ns = ...
 local L = ns.L
 
--- Global handle for inspecting data in game, e.g. /dump MythicEssentials.GetMeterRows()
-MythicEssentials = ns
-
 ns.addonName = addonName
 ns.ICON = "Interface\\AddOns\\MythicEssentials\\Media\\Icon"
 
@@ -62,9 +59,9 @@ local DEFAULTS = {
     shown = true,
     locked = false,
     scale = 1,
-    point = nil,          -- { point, relativePoint, x, y } once moved
+    point = nil, -- { point, relativePoint, x, y } once moved
     minimap = { angle = 200, hidden = false },
-    classColors = true,   -- DPS bars in class colours; off: all in barColor
+    classColors = true, -- DPS bars in class colours; off: all in barColor
     barColor = { r = 0.55, g = 0.3, b = 0.85 }, -- forces bar, and DPS bars without class colours
     consumablesEverywhere = false, -- off: the consumables line only in heroic and harder
 }

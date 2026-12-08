@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Memory of the Mythic Essentials repository (`https://github.com/goya-support/mythic-essentials`): project context, standing rules and current status. The
+Memory of the Mythic Essentials repository (`https://github.com/jokogames/mythic-essentials`): project context, standing rules and current status. The
 global rules are in `~/.claude/CLAUDE.md` (versioned in `primo-ideas/claude/CLAUDE.md`); technical
 documentation is in `docs/` (index: `docs/README.md`).
 
@@ -23,10 +23,13 @@ suite (Lua 5.1 through lupa, against a small fake client). `art/` holds the icon
 ```powershell
 py -V:3.12 -m pip install "lupa>=2.0"
 py -V:3.12 tests/run.py
+luacheck .                           # .luacheckrc declares the game globals used
+stylua .                             # stylua.toml; CI runs stylua --check .
 .\install.ps1                        # then /reload in game
 ```
 
-CI (`.github/workflows/ci.yml`, on version tags `v*` only) runs the tests; it deploys nothing. Pushing a tag
+CI (`.github/workflows/ci.yml`, on version tags `v*` only) runs luacheck, the StyLua check and the tests;
+it deploys nothing. Pushing a tag
 releases on CurseForge (webhook): the user pushes, not Claude.
 
 ## Decisions
@@ -62,3 +65,8 @@ releases on CurseForge (webhook): the user pushes, not Claude.
   green, not yet seen in game. `main` pushed; the tag `v1.1.0` is local, for the user to push.
 - Unverified in game, to watch first: the `C_DamageMeter` field and enum names (taken from community
   documentation), the forces' `quantityString` format, and the flask buff names of Midnight.
+- 2026-12-08: the repository is now `jokogames/mythic-essentials`. luacheck (`.luacheckrc`, no warning)
+  and StyLua (`stylua.toml`, whole code base formatted) set up as in Trading Essentials, both checked in
+  CI before the tests; LF line endings (`.gitattributes`). The debug global `MythicEssentials` is gone
+  (`/dump MythicEssentialsDB...` instead). `docs/` restored from the old history (dropped by the history
+  rewrite). LuaLS annotations are still missing.
