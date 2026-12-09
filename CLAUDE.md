@@ -28,7 +28,8 @@ stylua .                             # stylua.toml; CI runs stylua --check .
 .\install.ps1                        # then /reload in game
 ```
 
-CI (`.github/workflows/ci.yml`, on version tags `v*` only) runs luacheck, the StyLua check and the tests;
+CI (`.github/workflows/ci.yml`, on version tags `v*` only) runs luacheck, the StyLua check and the tests,
+then makes the GitHub release of the tag with the packaged zip (marked latest);
 it deploys nothing. Pushing a tag
 releases on CurseForge (webhook): the user pushes, not Claude.
 

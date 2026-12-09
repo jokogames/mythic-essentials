@@ -27,7 +27,7 @@ On Windows, `winget install JohnnyMorganz.StyLua` installs StyLua; luacheck ship
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs only when a version tag (`v*`) is pushed: luacheck, the StyLua check, then the test suite. Nothing runs on branch pushes or pull requests. It deploys nothing. Releases go through CurseForge, below.
+`.github/workflows/ci.yml` runs only when a version tag (`v*`) is pushed: luacheck, the StyLua check, then the test suite. Nothing runs on branch pushes or pull requests. Then a Release job packages the addon from `.pkgmeta` with the BigWigsMods packager (nothing uploaded; CurseForge still packages through its webhook) and makes the GitHub release of the tag with the zip, under a fixed name (`releases/latest/download/MythicEssentials.zip`), marked latest. Releases go through CurseForge, below.
 
 ## Publishing on CurseForge
 
