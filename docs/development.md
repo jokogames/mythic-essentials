@@ -56,12 +56,6 @@ On Windows, `winget install JohnnyMorganz.StyLua` installs StyLua; luacheck ship
 
 ## The icon
 
-A violet keystone marked with a plus, inside a gold timer ring with two chest marks, drawn for this project and dedicated to the public domain (CC0 1.0), as its source `art/icon.svg` says. `art/icon.png` is that drawing at 512 x 512 on a transparent background, rendered with headless Chrome (`--headless --screenshot --default-background-color=00000000 --window-size=512,512` on a page holding only the image).
+A cream keystone holding a timer's hands, on a violet tile: one of the Joko Games logos, drawn for this project and dedicated to the public domain (CC0 1.0). Its source is in the repository [jokogames/jokogames](https://github.com/jokogames/jokogames/tree/main/logos), with the tool that renders it: `icon.svg` and `icon.png` (512 x 512) in `art/`, and `Media/Icon.tga`, an uncompressed 32-bit TGA of 64 x 64, since the client reads TGA (and BLP) textures with sides a power of two.
 
-The client reads TGA (and BLP) textures, with sides a power of two. After changing `art/icon.png`, rebuild `Media/Icon.tga`, an uncompressed 32-bit TGA of 64 x 64, with Pillow:
-
-```powershell
-py -V:3.12 -c "from PIL import Image; Image.open('art/icon.png').convert('RGBA').resize((64, 64), Image.LANCZOS).save('Media/Icon.tga')"
-```
-
-Then restart WoW: a texture file new to the addon folder is only found at launch. On CurseForge, upload `art/icon.png` as the project icon.
+After a change, restart WoW: a texture file new to the addon folder is only found at launch. On CurseForge, upload `art/icon.png` as the project icon.

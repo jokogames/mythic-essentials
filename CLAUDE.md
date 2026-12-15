@@ -40,9 +40,8 @@ releases on CurseForge (webhook): the user pushes, not Claude.
   in combat (docs/architecture.md).
 - 2026-11-25: consumables are flask and food, recognised by buff name in the client's language (and the
   "Well Fed" icon), not by spell IDs, and checked out of combat only.
-- 2026-11-25: the icon is a violet keystone with a plus inside a gold timer ring, drawn for the project and
-  dedicated to CC0 (`art/icon.svg`); `Media/Icon.tga` is built from it and is also the minimap icon.
-  `art/icon.png` is the CurseForge project icon.
+- 2026-12-15: the icon is a cream keystone with a timer on violet (`art/icon.svg`, CC0), one of the Joko Games logos, made in
+  `jokogames/jokogames` (docs/development.md).
 - 2026-12-01: options in the game's options, AddOns tab (`UI/Options.lua`, a canvas like Trading
   Essentials's). Bars are flat (no texture shading); DPS bars in class colours by default, or all in one
   bar colour chosen in the options, which also colours the forces bar. The consumables line shows only in
